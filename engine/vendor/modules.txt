@@ -1,0 +1,11 @@
+# github.com/DrWhax/unfairplay v0.0.0 => ../third_party/unfairplay
+## explicit; go 1.25
+github.com/DrWhax/unfairplay/internal/recovery
+github.com/DrWhax/unfairplay/internal/recovery/tagengine
+github.com/DrWhax/unfairplay/internal/scinfo
+github.com/DrWhax/unfairplay/pkg/fairplay
+github.com/DrWhax/unfairplay/pkg/setup
+# howett.net/plist v1.0.1
+## explicit; go 1.12
+howett.net/plist
+# github.com/DrWhax/unfairplay => ../third_party/unfairplay

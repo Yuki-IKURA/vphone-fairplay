@@ -1,0 +1,46 @@
+.build/
+build/
+dist/
+.swiftcache/
+.gocache/
+.gopath/
+.swiftpm/
+_ref/
+scripts/
+**/.DS_Store
+*.xcuserstate
+
+# local secrets / credentials / signing material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+# local FairPlay state / models / outputs / logs
+*.snapshot
+*.sinf
+*.supf
+*.supp
+*.decrypted.ipa
+*.decrypted.json
+/downloads/
+/outputs/
+/models/
+/snapshots/
+local/
+private/
+secrets/
+*.log
+*.tmp
+# IDE / user state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+.idea/
+.vscode/
