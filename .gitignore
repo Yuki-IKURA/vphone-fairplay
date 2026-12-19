@@ -6,7 +6,8 @@ dist/
 .gopath/
 .swiftpm/
 _ref/
-scripts/
+scripts/*
+!scripts/build_engine.sh
 **/.DS_Store
 *.xcuserstate
 

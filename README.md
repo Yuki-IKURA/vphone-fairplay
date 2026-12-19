@@ -84,7 +84,7 @@ Mac App Store 入册（同一 Apple ID，获取/打开过 iOS App 一次）
 ## 4. 构建
 
 ```bash
-# 说明：scripts/ 为本地开发辅助脚本，不随仓库提交；缺少脚本时可直接用下方 SwiftPM 命令构建。
+# 说明：scripts/build_engine.sh 随仓库提供；scripts/build_dmg.sh 与 scripts/build_user_guide.py 为本地辅助脚本。
 # 可选：重新生成 Go 静态内核（需要 Go 1.25+；不执行则直接用仓库预编译库）
 make engine
 
@@ -105,6 +105,7 @@ swift build -c release --product VPhoneFP
 
 - `Package.swift` 用 `#filePath` 定位 `Vendor/libunfairplay.a` 并传给链接器（`-L…/Vendor -lunfairplay -lresolv`），同时链接系统 `zlib`。
 - 重新生成内核时使用的关键参数是 `go build -mod=vendor -buildmode=c-archive -trimpath -mmacosx-version-min=14.0`，生成头复制为 `Sources/CUnfairPlay/include/unfairplay_bridge.h`。引擎依赖已 vendor 到 `engine/vendor`，无需联网下载 Go 模块。
+- `scripts/build_engine.sh` 已封装上述 Go 内核构建流程，`make engine` 直接调用它；`scripts/build_dmg.sh` 与 `scripts/build_user_guide.py` 仍为本地辅助脚本，不随仓库提交，因此 clone 后 `make dmg`/重新生成手册需要自备对应脚本，App 本身的 `make build`、`make app`、`make test` 不受影响。
 - 当前 `Vendor/libunfairplay.a` 为 **arm64** 静态库。其他架构需在对应机器上重新编译并替换该静态库；非 arm64 主机上 FairPlay 本机恢复本来也不适用。
 - 生成的 App 是本地 **ad-hoc 签名**，未做 Apple 公证；本机构建/运行无需额外处理。若通过网络分发后带 quarantine，可 `xattr -dr com.apple.quarantine dist/VPhoneFP.app`。
 
